@@ -1,12 +1,10 @@
 # markisaungu-laravel-rust
 
-Package Laravel for Rust untuk member, tier, dan poin loyalitas pada backend kafe `kedondongmasam`.
+Package Laravel for Rust untuk member, tier, dan poin loyalitas.
 
 - Crate: `markisaungu-laravel`
 - Provider: `MarkisaUnguServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
-- Desain sistem dan DAG: `../kedondongmasam-laravel-rust/PLAN.md`
-- Aturan wajib: `../kedondongmasam-laravel-rust/AGENTS.md`
 
 ## Test
 
