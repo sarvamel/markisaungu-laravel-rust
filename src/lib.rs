@@ -7,11 +7,11 @@
 //!
 //! ```no_run
 //! use laravel::Application;
-//! use markisaungu_laravel::MarkisaUnguServiceProvider;
+//! use markisaungu_laravel::MarkisaunguServiceProvider;
 //!
 //! let _app = Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(MarkisaUnguServiceProvider);
+//!         providers.add(MarkisaunguServiceProvider);
 //!     })
 //!     .create();
 //! ```
@@ -28,6 +28,6 @@ pub use error::{MarkisaError, MarkisaResult};
 pub use events::{MemberEnrolled, MemberExpired};
 pub use integration::{HasMember, MEMBER_COLUMN, MEMBER_TABLE, MemberId, member_column};
 pub use models::{Member, PointEntry, PointKind, Tier};
-pub use provider::MarkisaUnguServiceProvider;
+pub use provider::MarkisaunguServiceProvider;
 pub use services::loyalty::Loyalty;
 pub use support::{EarnPoints, NewTier, RedeemPoints};

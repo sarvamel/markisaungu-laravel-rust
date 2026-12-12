@@ -3,7 +3,7 @@
 Package Laravel for Rust untuk member, tier, dan poin loyalitas.
 
 - Crate: `markisaungu-laravel`
-- Provider: `MarkisaUnguServiceProvider`
+- Provider: `MarkisaunguServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
 ## Tipe
