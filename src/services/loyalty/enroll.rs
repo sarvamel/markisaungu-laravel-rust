@@ -52,6 +52,12 @@ impl Loyalty {
         })
         .await;
 
-        crate::error::unpack(outcome)
+        let member = crate::error::unpack(outcome)?;
+
+        crate::events::MemberEnrolled { member_id: member.id }
+            .dispatch()
+            .await?;
+
+        Ok(member)
     }
 }

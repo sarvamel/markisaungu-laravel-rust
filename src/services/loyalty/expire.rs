@@ -3,6 +3,7 @@ use laravel::model::{create, update};
 use laravel::time::Timestamp;
 
 use crate::error::{MarkisaError, MarkisaResult};
+use crate::events::MemberExpired;
 use crate::models::{PointEntry, PointKind};
 
 use super::{Loyalty, lock_member};
@@ -26,18 +27,18 @@ impl Loyalty {
         for earn_entry in eligible {
             let ref_key = format!("expire:entry:{}", earn_entry.id);
 
-            let outcome = db::transaction(async |_tx: &mut Transaction<'_>| -> laravel::Result<bool> {
+            let outcome = db::transaction(async |_tx: &mut Transaction<'_>| -> laravel::Result<Option<i64>> {
                 if PointEntry::query()
                     .filter(PointEntry::reference.eq(ref_key.as_str()))
                     .exists()
                     .await?
                 {
-                    return Ok(false);
+                    return Ok(None);
                 }
 
                 let mut member = match lock_member(earn_entry.member_id).await {
                     Ok(m) => m,
-                    Err(MarkisaError::MemberInactive(_)) => return Ok(false),
+                    Err(MarkisaError::MemberInactive(_)) => return Ok(None),
                     Err(e) => return Err(e.into()),
                 };
 
@@ -53,13 +54,13 @@ impl Loyalty {
                 }
 
                 if current_balance <= 0 {
-                    return Ok(false);
+                    return Ok(None);
                 }
 
                 let amount_to_expire = earn_entry.delta.min(current_balance);
 
                 if amount_to_expire <= 0 {
-                    return Ok(false);
+                    return Ok(None);
                 }
 
                 create!(PointEntry {
@@ -84,12 +85,13 @@ impl Loyalty {
                 })
                 .await?;
 
-                Ok(true)
+                Ok(Some(member.id))
             })
             .await;
 
-            if crate::error::unpack(outcome)? {
+            if let Some(member_id) = crate::error::unpack(outcome)? {
                 expired_count += 1;
+                MemberExpired { member_id }.dispatch().await?;
             }
         }
 

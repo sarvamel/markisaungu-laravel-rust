@@ -6,6 +6,7 @@ mod enroll;
 mod evaluate_tier;
 mod expire;
 mod find;
+mod integration;
 mod redeem;
 mod tiers;
 

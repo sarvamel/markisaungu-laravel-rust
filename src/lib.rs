@@ -17,12 +17,16 @@
 //! ```
 
 mod error;
+mod events;
+mod integration;
 mod models;
 mod provider;
 mod services;
 mod support;
 
 pub use error::{MarkisaError, MarkisaResult};
+pub use events::{MemberEnrolled, MemberExpired};
+pub use integration::{HasMember, MEMBER_COLUMN, MEMBER_TABLE, MemberId, member_column};
 pub use models::{Member, PointEntry, PointKind, Tier};
 pub use provider::MarkisaUnguServiceProvider;
 pub use services::loyalty::Loyalty;
