@@ -1,7 +1,9 @@
 //! Members, tiers, and loyalty points for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! [`MarkisaUnguServiceProvider`] registers the package's migrations. Register it in
-//! your application:
+//! Tiers live in `markisa_tiers`, memberships in `markisa_members`, and every
+//! balance change in `markisa_point_entries`. [`Loyalty`] computes the balance
+//! from the entries, so the cached `points_balance` is never the source of
+//! truth.
 //!
 //! ```no_run
 //! use laravel::Application;
@@ -14,6 +16,14 @@
 //!     .create();
 //! ```
 
+mod error;
+mod models;
 mod provider;
+mod services;
+mod support;
 
+pub use error::{MarkisaError, MarkisaResult};
+pub use models::{Member, PointEntry, PointKind, Tier};
 pub use provider::MarkisaUnguServiceProvider;
+pub use services::loyalty::Loyalty;
+pub use support::{EarnPoints, NewTier, RedeemPoints};

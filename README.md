@@ -6,9 +6,46 @@ Package Laravel for Rust untuk member, tier, dan poin loyalitas.
 - Provider: `MarkisaUnguServiceProvider`
 - Target: Rust 1.99, edition 2024, `laravel-rust` 0.3.0
 
+## Tipe
+
+- `Tier`, `Member`, `PointEntry`.
+- `PointKind` (`Earn`, `Redeem`, `Expire`, `Adjust`).
+- `NewTier`, `EarnPoints`, `RedeemPoints`.
+- `Loyalty`, `MarkisaError`.
+
+## Aturan
+
+- Poin adalah integer, bukan uang.
+- Member hanya bisa didaftarkan dari kontak `ContactKind::Customer`; satu kontak
+  hanya punya satu membership dan satu kode hanya dipakai satu member.
+- `earn` menambah poin, `redeem` mengurangi poin, dan `expire` menulis entry
+  `expire`. Semua perubahan saldo tercatat di `markisa_point_entries`.
+- `earn` dan `redeem` menerima idempotency key; mengulang key yang sama
+  mengembalikan entry lama tanpa mengubah saldo lagi.
+- `redeem` ditolak bila saldo kurang; saldo tidak pernah negatif.
+- `points_balance` di `markisa_members` hanyalah cache; `balance` menghitung ulang
+  dari jumlah `delta` seluruh entry.
+- `expires_at` hanya berarti pada entry `earn`. `expire` menulis satu entry
+  `expire` per entry earn yang jatuh tempo, dibatasi saldo yang tersisa, dan tidak
+  pernah memproses entry earn yang sama dua kali.
+- Tier dihitung dari total poin earn seumur hidup, bukan dari saldo. Tier dengan
+  `threshold_points` tertinggi yang sudah tercapai menjadi tier member.
+- `earn_bps` divalidasi `0..=10000` basis poin dan disimpan untuk kebutuhan harga
+  berikutnya.
+- Package ini tidak mengetahui order; pemanggil yang mengaitkan `order_key`.
+
 ## Test
 
 ```sh
 cargo test -p markisaungu-laravel --all-targets --features sqlite
 cargo clippy -p markisaungu-laravel --all-targets --features sqlite -- -D warnings
+```
+
+## Instalasi
+
+Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+
+```toml
+[dependencies]
+markisaungu-laravel = { path = "../markisaungu-laravel-rust" }
 ```
