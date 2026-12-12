@@ -4,7 +4,7 @@ use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 
 /// A membership level.
-#[model(table = "markisa_tiers")]
+#[model(table = "markisaungu_tiers")]
 pub struct Tier {
     /// The primary key.
     pub id: i64,
@@ -27,7 +27,7 @@ pub struct Tier {
 }
 
 /// A customer enrolled in the loyalty program.
-#[model(table = "markisa_members")]
+#[model(table = "markisaungu_members")]
 pub struct Member {
     /// The primary key.
     pub id: i64,
@@ -78,7 +78,7 @@ impl PointKind {
 }
 
 /// One change to a member's balance.
-#[model(table = "markisa_point_entries")]
+#[model(table = "markisaungu_point_entries")]
 pub struct PointEntry {
     /// The primary key.
     pub id: i64,

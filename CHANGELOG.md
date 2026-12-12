@@ -8,8 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Tiers in `markisa_tiers`, memberships in `markisa_members`, and balance changes
-  in `markisa_point_entries`.
+- Tiers in `markisaungu_tiers`, memberships in `markisaungu_members`, and balance changes
+  in `markisaungu_point_entries`.
 - `Loyalty::enroll`, `earn`, `redeem`, `balance`, `evaluate_tier`, `expire`, and
   `create_tier`.
 - Idempotent earning and redemption, a non-negative balance check, and expiry that

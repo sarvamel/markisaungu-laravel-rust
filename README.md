@@ -19,11 +19,11 @@ Package Laravel for Rust untuk member, tier, dan poin loyalitas.
 - Member hanya bisa didaftarkan dari kontak `ContactKind::Customer`; satu kontak
   hanya punya satu membership dan satu kode hanya dipakai satu member.
 - `earn` menambah poin, `redeem` mengurangi poin, dan `expire` menulis entry
-  `expire`. Semua perubahan saldo tercatat di `markisa_point_entries`.
+  `expire`. Semua perubahan saldo tercatat di `markisaungu_point_entries`.
 - `earn` dan `redeem` menerima idempotency key; mengulang key yang sama
   mengembalikan entry lama tanpa mengubah saldo lagi.
 - `redeem` ditolak bila saldo kurang; saldo tidak pernah negatif.
-- `points_balance` di `markisa_members` hanyalah cache; `balance` menghitung ulang
+- `points_balance` di `markisaungu_members` hanyalah cache; `balance` menghitung ulang
   dari jumlah `delta` seluruh entry.
 - `expires_at` hanya berarti pada entry `earn`. `expire` menulis satu entry
   `expire` per entry earn yang jatuh tempo, dibatasi saldo yang tersisa, dan tidak

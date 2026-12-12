@@ -1,7 +1,7 @@
 //! Members, tiers, and loyalty points for [Laravel for Rust](https://crates.io/crates/laravel-rust).
 //!
-//! Tiers live in `markisa_tiers`, memberships in `markisa_members`, and every
-//! balance change in `markisa_point_entries`. [`Loyalty`] computes the balance
+//! Tiers live in `markisaungu_tiers`, memberships in `markisaungu_members`, and every
+//! balance change in `markisaungu_point_entries`. [`Loyalty`] computes the balance
 //! from the entries, so the cached `points_balance` is never the source of
 //! truth.
 //!

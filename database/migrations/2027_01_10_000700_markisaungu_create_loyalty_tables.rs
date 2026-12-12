@@ -3,7 +3,7 @@ use laravel::db::Transaction;
 /// Create the tier, member, and point entry tables.
 pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("markisa_tiers", |table| {
+        .create("markisaungu_tiers", |table| {
             table.id();
             table.string("name").length(255).unique();
             table.big_integer("threshold_points").default(0);
@@ -15,7 +15,7 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("markisa_members", |table| {
+        .create("markisaungu_members", |table| {
             table.id();
             table.big_integer("contact_id").unique();
             table.string("code").length(64).unique();
@@ -30,11 +30,11 @@ pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
         .await?;
 
     tx.schema()
-        .create("markisa_point_entries", |table| {
+        .create("markisaungu_point_entries", |table| {
             table.id();
             table
                 .foreign_id("member_id")
-                .references("markisa_members")
+                .references("markisaungu_members")
                 .cascade_on_delete();
             table.big_integer("delta");
             table.string("kind");
