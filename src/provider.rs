@@ -4,9 +4,9 @@ use laravel::foundation::ServiceProvider;
 laravel::db::migrations!(fn package_migrations = "database/migrations");
 
 /// Registers the package's migrations.
-pub struct MarkisaUnguServiceProvider;
+pub struct MarkisaunguServiceProvider;
 
-impl ServiceProvider for MarkisaUnguServiceProvider {
+impl ServiceProvider for MarkisaunguServiceProvider {
     fn register(&self, app: &mut Registrar) {
         app.migrations().add(package_migrations());
 

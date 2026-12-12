@@ -1,12 +1,12 @@
 use laravel::Application;
 use laravel::foundation::ApplicationBuilder;
 
-use markisaungu_laravel::MarkisaUnguServiceProvider;
+use markisaungu_laravel::MarkisaunguServiceProvider;
 
 pub(crate) fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_providers(|providers| {
-            providers.add(MarkisaUnguServiceProvider);
+            providers.add(MarkisaunguServiceProvider);
         })
         .with_routing(|routing, _| {
             routing.web(|route| {

@@ -3,54 +3,6 @@ use laravel::model::model;
 use laravel::time::Timestamp;
 use serde::{Deserialize, Serialize};
 
-/// A membership level.
-#[model(table = "markisaungu_tiers")]
-pub struct Tier {
-    /// The primary key.
-    pub id: i64,
-    /// The display name.
-    pub name: String,
-    /// The lifetime earn total needed to reach the tier.
-    pub threshold_points: i64,
-    /// The earn rate in basis points, kept for future pricing use.
-    #[default]
-    pub earn_bps: i64,
-    /// Free-form benefits stored as JSON.
-    pub benefits: serde_json::Value,
-    /// Whether the tier can be assigned.
-    #[default]
-    pub active: bool,
-    /// When the tier was created.
-    pub created_at: Timestamp,
-    /// When the tier was last updated.
-    pub updated_at: Timestamp,
-}
-
-/// A customer enrolled in the loyalty program.
-#[model(table = "markisaungu_members")]
-pub struct Member {
-    /// The primary key.
-    pub id: i64,
-    /// The salakbali contact ID.
-    pub contact_id: i64,
-    /// The stable membership code.
-    pub code: String,
-    /// The current tier, when one qualifies.
-    pub tier_id: Option<i64>,
-    /// The cached points balance.
-    #[default]
-    pub points_balance: i64,
-    /// When the customer joined.
-    pub joined_at: Timestamp,
-    /// Whether the membership can earn and redeem.
-    #[default]
-    pub active: bool,
-    /// When the member was created.
-    pub created_at: Timestamp,
-    /// When the member was last updated.
-    pub updated_at: Timestamp,
-}
-
 /// How a point entry changed the balance.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Enum)]
 #[serde(rename_all = "snake_case")]

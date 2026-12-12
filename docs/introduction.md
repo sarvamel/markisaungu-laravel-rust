@@ -4,16 +4,16 @@
 Laravel for Rust. Package ini tidak mengetahui order; pemanggil yang menghubungkan
 poin dengan pesanan.
 
-Provider `MarkisaUnguServiceProvider` mendaftarkan migrasi package. Daftarkan
+Provider `MarkisaunguServiceProvider` mendaftarkan migrasi package. Daftarkan
 provider di aplikasi:
 
 ```rust
 use laravel::Application;
-use markisaungu_laravel::MarkisaUnguServiceProvider;
+use markisaungu_laravel::MarkisaunguServiceProvider;
 
 let app = Application::configure()
     .with_providers(|providers| {
-        providers.add(MarkisaUnguServiceProvider);
+        providers.add(MarkisaunguServiceProvider);
     })
     .create();
 ```
