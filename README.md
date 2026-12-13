@@ -47,9 +47,11 @@ cargo clippy -p markisaungu-laravel --all-targets --features sqlite -- -D warnin
 
 ## Instalasi
 
-Selama package belum dipublikasikan, gunakan path dependency ke direktori sibling:
+Crate tersedia di crates.io:
 
 ```toml
 [dependencies]
-markisaungu-laravel = { path = "../markisaungu-laravel-rust" }
+markisaungu-laravel = "0.1"
 ```
+
+Daftarkan `MarkisaunguServiceProvider`; lihat `docs/installation.md` untuk langkah lengkap.
