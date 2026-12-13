@@ -13,7 +13,7 @@ mod redeem;
 mod set_tier_active;
 mod tiers;
 
-use salakbali_laravel::{Contact, ContactKind};
+use salakbali_laravel::{Contact, ContactId, ContactKind, Contacts};
 
 use crate::error::{MarkisaError, MarkisaResult};
 use crate::models::Member;
@@ -30,10 +30,10 @@ impl Loyalty {
 }
 
 pub(crate) async fn customer(contact_id: i64) -> MarkisaResult<Contact> {
-    let contact = Contact::query()
-        .filter(Contact::id.eq(contact_id))
-        .first()
-        .await?
+    let contact = Contacts::new()
+        .find_by_id(ContactId::new(contact_id))
+        .await
+        .map_err(|error| MarkisaError::Database(error.into()))?
         .ok_or(MarkisaError::ContactNotFound(contact_id))?;
 
     if contact.kind != ContactKind::Customer {
