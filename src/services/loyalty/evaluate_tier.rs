@@ -2,7 +2,7 @@ use laravel::db::{self, Transaction};
 use laravel::model::update;
 
 use crate::error::{MarkisaError, MarkisaResult};
-use crate::models::{PointEntry, Tier};
+use crate::models::{PointEntry, PointKind, Tier};
 
 use super::{Loyalty, lock_member};
 
@@ -20,7 +20,7 @@ impl Loyalty {
             let mut lifetime_earn = 0i64;
 
             for entry in &entries {
-                if entry.delta > 0 {
+                if entry.kind == PointKind::Earn && entry.delta > 0 {
                     lifetime_earn = lifetime_earn.checked_add(entry.delta).ok_or(MarkisaError::Overflow)?;
                 }
             }

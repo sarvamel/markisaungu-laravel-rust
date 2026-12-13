@@ -1,6 +1,8 @@
 //! Loyalty members, tiers, and point entries.
 
+mod adjust;
 mod balance;
+mod deactivate_member;
 mod earn;
 mod enroll;
 mod evaluate_tier;
@@ -8,6 +10,7 @@ mod expire;
 mod find;
 mod integration;
 mod redeem;
+mod set_tier_active;
 mod tiers;
 
 use salakbali_laravel::{Contact, ContactKind};

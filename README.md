@@ -23,6 +23,10 @@ Package Laravel for Rust untuk member, tier, dan poin loyalitas.
 - `earn` dan `redeem` menerima idempotency key; mengulang key yang sama
   mengembalikan entry lama tanpa mengubah saldo lagi.
 - `redeem` ditolak bila saldo kurang; saldo tidak pernah negatif.
+- `adjust` menulis entry `adjust` dengan delta bertanda; saldo tidak boleh negatif.
+  Penyesuaian tidak dihitung sebagai poin earn seumur hidup untuk tier.
+- `deactivate_member` menghentikan earn, redeem, dan evaluasi tier tanpa menghapus
+  riwayat poin. `set_tier_active` mengeluarkan tier dari evaluasi tanpa menghapusnya.
 - `points_balance` di `markisaungu_members` hanyalah cache; `balance` menghitung ulang
   dari jumlah `delta` seluruh entry.
 - `expires_at` hanya berarti pada entry `earn`. `expire` menulis satu entry

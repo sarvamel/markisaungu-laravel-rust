@@ -14,4 +14,4 @@ pub(crate) use normalize_idempotency::normalize_idempotency;
 pub(crate) use normalize_optional::normalize_optional;
 pub(crate) use normalize_text::normalize_text;
 pub(crate) use positive::positive;
-pub use types::{EarnPoints, NewTier, RedeemPoints};
+pub use types::{AdjustPoints, EarnPoints, NewTier, RedeemPoints};
