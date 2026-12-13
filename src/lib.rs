@@ -30,4 +30,4 @@ pub use integration::{HasMember, MEMBER_COLUMN, MEMBER_TABLE, MemberId, member_c
 pub use models::{Member, PointEntry, PointKind, Tier};
 pub use provider::MarkisaunguServiceProvider;
 pub use services::loyalty::Loyalty;
-pub use support::{EarnPoints, NewTier, RedeemPoints};
+pub use support::{AdjustPoints, EarnPoints, NewTier, RedeemPoints};

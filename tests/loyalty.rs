@@ -4,7 +4,7 @@ mod common;
 
 use laravel::Application;
 use laravel::time::Timestamp;
-use markisaungu_laravel::{EarnPoints, Loyalty, MarkisaError, NewTier, RedeemPoints, Tier};
+use markisaungu_laravel::{AdjustPoints, EarnPoints, Loyalty, MarkisaError, NewTier, PointKind, RedeemPoints, Tier};
 use salakbali_laravel::{ContactKind, Contacts, NewContact};
 
 async fn customer_budi() -> i64 {
@@ -299,6 +299,120 @@ async fn inactive_members_cannot_earn(_app: Application) -> laravel::Result<()> 
     let error = loyalty.earn(earn(member_id, 10)).await.unwrap_err();
 
     assert!(matches!(error, MarkisaError::MemberInactive(_)));
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn adjusts_points_up_and_down(_app: Application) -> laravel::Result<()> {
+    let loyalty = Loyalty::new();
+    let member_id = enroll("MBR-ADJ").await;
+
+    loyalty.earn(earn(member_id, 100)).await?;
+
+    let up = loyalty
+        .adjust(AdjustPoints::new(member_id, 50, "koreksi stok poin"))
+        .await?;
+
+    assert_eq!(up.kind, PointKind::Adjust);
+    assert_eq!(up.delta, 50);
+    assert_eq!(loyalty.balance(member_id).await?, 150);
+
+    let down = loyalty
+        .adjust(AdjustPoints::new(member_id, -30, "koreksi stok poin"))
+        .await?;
+
+    assert_eq!(down.delta, -30);
+    assert_eq!(loyalty.balance(member_id).await?, 120);
+
+    let member = loyalty.find_member(member_id).await?.expect("member");
+
+    assert_eq!(member.points_balance, 120);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn rejects_an_adjustment_below_zero(_app: Application) -> laravel::Result<()> {
+    let loyalty = Loyalty::new();
+    let member_id = enroll("MBR-ADJ-ZERO").await;
+
+    loyalty.earn(earn(member_id, 10)).await?;
+
+    let error = loyalty
+        .adjust(AdjustPoints::new(member_id, -11, "koreksi"))
+        .await
+        .unwrap_err();
+
+    assert!(matches!(error, MarkisaError::InsufficientPoints { .. }));
+    assert_eq!(loyalty.balance(member_id).await?, 10);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn adjustments_do_not_count_toward_tiers(_app: Application) -> laravel::Result<()> {
+    let loyalty = Loyalty::new();
+    let member_id = enroll("MBR-ADJ-TIER").await;
+    let gold = tier("Gold", 100).await;
+
+    loyalty.adjust(AdjustPoints::new(member_id, 500, "koreksi")).await?;
+
+    let error = loyalty.evaluate_tier(member_id).await.unwrap_err();
+
+    assert!(matches!(error, MarkisaError::NoTier(_)));
+
+    loyalty.earn(earn(member_id, 100)).await?;
+
+    let assigned = loyalty.evaluate_tier(member_id).await?;
+
+    assert_eq!(assigned.id, gold.id);
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivating_a_member_blocks_earning_and_redemption(_app: Application) -> laravel::Result<()> {
+    let loyalty = Loyalty::new();
+    let member_id = enroll("MBR-OFF").await;
+
+    let deactivated = loyalty.deactivate_member(member_id).await?;
+    assert!(!deactivated.active);
+
+    let again = loyalty.deactivate_member(member_id).await?;
+    assert!(!again.active);
+
+    let error = loyalty.earn(earn(member_id, 10)).await.unwrap_err();
+    assert!(matches!(error, MarkisaError::MemberInactive(_)));
+
+    let error = loyalty
+        .redeem(RedeemPoints::new(member_id, 1, "tukar"))
+        .await
+        .unwrap_err();
+    assert!(matches!(error, MarkisaError::MemberInactive(_)));
+
+    Ok(())
+}
+
+#[laravel::test(app = common::create)]
+async fn deactivating_a_tier_removes_it_from_evaluation(_app: Application) -> laravel::Result<()> {
+    let loyalty = Loyalty::new();
+    let member_id = enroll("MBR-TIER").await;
+    let gold = tier("Gold", 100).await;
+
+    loyalty.earn(earn(member_id, 100)).await?;
+
+    let deactivated = loyalty.set_tier_active(gold.id, false).await?;
+    assert!(!deactivated.active);
+
+    let error = loyalty.evaluate_tier(member_id).await.unwrap_err();
+    assert!(matches!(error, MarkisaError::NoTier(_)));
+
+    loyalty.set_tier_active(gold.id, true).await?;
+
+    let assigned = loyalty.evaluate_tier(member_id).await?;
+
+    assert_eq!(assigned.id, gold.id);
 
     Ok(())
 }
