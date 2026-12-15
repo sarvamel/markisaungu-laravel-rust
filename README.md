@@ -11,9 +11,9 @@ The crate name is `markisaungu-laravel`; the library name is `markisaungu_larave
 
 | Field | Value |
 | --- | --- |
-| Version | `0.1.1` (`Cargo.toml:3`) |
+| Version | `0.1.8` (`Cargo.toml:3`) |
 | Runtime | Rust 1.99 or newer, edition 2024 (`Cargo.toml:4-5`) |
-| Maintenance | Unknown; the repository states no policy. Latest release is `0.1.1`. |
+| Maintenance | Unknown; the repository states no policy. Latest release is `0.1.8`. |
 | License | MIT (`Cargo.toml:7`, `LICENSE.md:1`) |
 
 ## What it is
